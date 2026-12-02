@@ -80,7 +80,7 @@ test('the park screen asks people to join and keeps the PayID line', () => {
   assert.match(html, /https:\/\/www\.tesla\.com/);
   assert.match(html, /https:\/\/www\.starlink\.com/);
   assert.match(html, /https:\/\/coffeebreaks\.itch\.io/);
-  assert.match(sw, /park-builder-v6/);
+  assert.match(sw, /park-builder-v7/);
   assert.match(sw, /social\.js/);
   assert.match(game, /joinPark/);
   assert.match(game, /postVisit/);

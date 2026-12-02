@@ -192,6 +192,22 @@ const B = {
     cyl(g, 0.5, 1, -2, 4, -1.5, C.White); cyl(g, 0.45, 0.1, -2, 4.52, -1.5, C.Coffee);
     box(g, 1.4, 0.9, 1.4, 2, 3.95, -1.5, C.Pink);
   },
+  ListeningEar(g) {
+    box(g, 8, 0.8, 8, 0, 0.4, 0, C.Lilac);
+    box(g, 6.4, 5, 4.4, 0, 3.3, 0.6, C.Pink);
+    for (const x of [-3.5, 3.5]) for (const z of [-3.5, 3.5]) box(g, 0.45, 7.2, 0.45, x, 3.6, z, C.White);
+    box(g, 8.2, 0.45, 8.2, 0, 7.3, 0, C.HotPink);
+    box(g, 7.2, 1.5, 0.3, 0, 8.3, -3.9, C.Purple);
+    picPanel(g, 7.2, 1.5, 0, 8.3, -4.06, textTex('THE LISTENING EAR', '#9646dc'));
+    picPanel(g, 2.4, 2.4, 0, 5.4, -1.65, logoTex);
+    const ear = new THREE.Group(); ear.position.set(0, 4.1, -2.2); g.add(ear);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.38, 12, 24), mat(C.HotPink, true));
+    ring.rotation.y = 0.2; ear.add(ring);
+    ball(ear, 0.55, 0.2, 0, 0.1, C.Pink, true);
+    anim.pulse.push(ring);
+    anim.cycle.push(ball(g, 0.45, -3.5, 7.7, -3.5, C.Pink, true));
+    anim.cycle.push(ball(g, 0.45, 3.5, 7.7, -3.5, C.HotPink, true));
+  },
   Slide(g) {
     box(g, 6, 0.5, 5, 0, 8, 5, C.Purple);
     for (const x of [-2.7, 2.7]) for (const z of [2.8, 7.2]) box(g, 0.5, 8, 0.5, x, 4, z, C.White);
@@ -675,6 +691,13 @@ function openMoney(coins) {
   }
 }
 updateCoins();
+
+function openListeningEar() {
+  const panel = $('listeningEar');
+  if (!panel) return;
+  closePanels();
+  panel.classList.add('show');
+}
 function closePanels() {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
   for (const id of ['bMoney', 'bMoneyFoot']) {
@@ -1540,6 +1563,11 @@ addEventListener('pointerup', e => {
     const pt = groundPoint(e.clientX, e.clientY);
     const idx = pt ? pieceIndexAt(pt.x - PLOT.x, pt.z - PLOT.z) : -1;
     if (idx >= 0) {
+      const pid = state.pieces[idx] && state.pieces[idx].id;
+      if (pid === 'ListeningEar' && tidyMode === 'off' && !buildMode) {
+        openListeningEar();
+        drag = null; return;
+      }
       selectIndex(idx, e.shiftKey);
       showPieceRemove(idx);
       drag = null; return;

@@ -17,6 +17,7 @@ export const ORIG = [
   { id: 'Carousel', name: 'Carousel', cost: 300, fp: [16, 16], cat: 'classic', visual: 'Carousel', tint: false, scale: 1, colorHex: 0xff3caa },
   { id: 'FerrisWheel', name: 'Ferris Wheel', cost: 500, fp: [28, 8], cat: 'classic', visual: 'FerrisWheel', tint: false, scale: 1, colorHex: 0x7ec8ff },
   { id: 'CoasterLoop', name: 'Roller Coaster', cost: 800, fp: [36, 22], cat: 'classic', visual: 'CoasterLoop', tint: false, scale: 1, colorHex: 0xffd24a },
+  { id: 'ListeningEar', name: 'The Listening Ear', cost: 0, fp: [8, 8], cat: 'classic', visual: 'ListeningEar', tint: false, scale: 1, colorHex: 0xff8cc8 },
 ];
 
 export const CATS = [
