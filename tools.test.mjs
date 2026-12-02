@@ -80,3 +80,16 @@ test('catalog source stays a compact generator', () => {
   assert.doesNotMatch(src, /loot\s*box|gacha|paypal/i);
   assert.doesNotMatch([...src.matchAll(/'([^'\\]|\\.)*'|"([^"\\]|\\.)*"/g)].map((match) => match[0]).join('\n'), /!/);
 });
+
+
+test('The Listening Ear is a free classic placeable that opens from the catalog', () => {
+  const item = tools.getItem('ListeningEar');
+  assert.ok(item);
+  assert.equal(item.name, 'The Listening Ear');
+  assert.equal(item.cost, 0);
+  assert.equal(item.cat, 'classic');
+  assert.equal(item.visual, 'ListeningEar');
+  assert.deepEqual(item.fp, [8, 8]);
+  const page = tools.pageTools('classic', 'listening', 0, 12, {});
+  assert.ok(page.items.some((entry) => entry.id === 'ListeningEar'));
+});

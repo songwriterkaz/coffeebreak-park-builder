@@ -1,5 +1,5 @@
 /* Park Builder offline shell. Versioned cache. No in-app purchases. */
-const CACHE = 'park-builder-v6';
+const CACHE = 'park-builder-v7';
 const SHELL = [
   './',
   './index.html',
